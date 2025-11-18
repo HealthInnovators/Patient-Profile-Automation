@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     environment: Literal["local", "staging", "production"] = "local"
     api_prefix: str = "/api"
     upload_dir: Path = Path("storage/uploads")
+    voice_upload_dir: Path = Path("storage/voice-notes")
     queue_backend: Literal["inline", "rabbitmq"] = "inline"
     database_url: str = (
         "postgresql+psycopg://ppa_user:ppa_password@localhost:5432/patient_profile"
@@ -29,6 +30,7 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     settings = Settings()
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
+    settings.voice_upload_dir.mkdir(parents=True, exist_ok=True)
     return settings
 
 

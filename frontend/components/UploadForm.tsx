@@ -5,11 +5,12 @@ import { uploadDocument } from '../lib/api';
 import type { UploadResponse } from '../lib/types';
 
 interface Props {
+  patientId: string;
+  onPatientIdChange: (value: string) => void;
   onUpload: (response: UploadResponse) => void;
 }
 
-export function UploadForm({ onUpload }: Props) {
-  const [patientId, setPatientId] = useState('1001');
+export function UploadForm({ patientId, onPatientIdChange, onUpload }: Props) {
   const [file, setFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,16 +37,16 @@ export function UploadForm({ onUpload }: Props) {
     <section>
       <h2>Upload Medical Files</h2>
       <p>Drop any PDF, image, discharge summary, or wearable export. AI handles the rest.</p>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-        <label>
+      <form onSubmit={handleSubmit} className="upload-form">
+        <label className="form-field">
           Patient ID
-          <input value={patientId} onChange={(e) => setPatientId(e.target.value)} />
+          <input value={patientId} onChange={(e) => onPatientIdChange(e.target.value)} />
         </label>
-        <label>
+        <label className="form-field">
           Choose file
           <input type="file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
         </label>
-        <button type="submit" disabled={isUploading}>
+        <button type="submit" disabled={isUploading} className="primary-action">
           {isUploading ? 'Uploading…' : 'Upload & Auto-Populate'}
         </button>
       </form>

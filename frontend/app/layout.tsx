@@ -6,6 +6,11 @@ export const metadata = {
   description: 'Upload medical documents and auto-populate profiles'
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">

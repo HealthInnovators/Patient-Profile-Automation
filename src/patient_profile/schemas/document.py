@@ -28,16 +28,18 @@ class UploadedDocument(BaseModel):
     doc_id: Optional[int]
     patient_id: Optional[int]
     document_type: DocumentType = "unknown"
+    media_type: str = "document"
     status: str = "received"
     original_filename: str
-    stored_path: Path
-    size_bytes: int
-    mime_type: str
-    sha256: str
+    stored_path: Optional[Path]
+    size_bytes: int = 0
+    mime_type: str = "application/octet-stream"
+    sha256: str | None = None
     created_at: datetime
     quality: dict
     ingestion_agent_status: AgentStatus
     status_stream_url: Optional[str]
+    transcript: Optional[str]
 
 
 class DocumentStatus(BaseModel):

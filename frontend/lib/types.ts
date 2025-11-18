@@ -2,12 +2,14 @@ export interface UploadedDocument {
   doc_id: number;
   patient_id: number;
   document_type: string;
+  media_type: string;
   status: string;
   original_filename: string;
-  stored_path: string;
+  stored_path?: string;
   size_bytes: number;
   mime_type: string;
-  sha256: string;
+  sha256?: string;
+  transcript?: string;
   status_stream_url?: string;
 }
 

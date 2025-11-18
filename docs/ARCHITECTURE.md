@@ -17,6 +17,7 @@ Each agent is encapsulated under `patient_profile/agents` and exposes a simple `
 | CrossValidationAgent | dedupe, normalize units, ontology mapping | SNOMED CT, ICD-10, ATC services |
 | ConfidenceScoringAgent | attach provenance + highlight boxes | doc tokens + UI viewer |
 | ProfileBuilderAgent | persist profile, compute summary/timeline | SQLAlchemy + Postgres |
+| VoiceNotePipeline | process speech transcripts directly | Browser MediaRecorder, ASR, MedGemma |
 
 ## 2. Data Model
 
@@ -32,6 +33,7 @@ Alembic migrations can be generated from these models before production deployme
 ## 3. API Surface
 
 - `POST /api/documents/upload?patient_id=123` → accepts `multipart/form-data`. The request instantly persists the file and starts the agent chain (synchronously or via FastAPI background task / queue). Returns an `UploadedDocument` payload that the UI can poll against.
+- `POST /api/documents/voice-note` → accepts `FormData` for transcript text and/or recorded audio. Voice jobs run through the same extraction/validation/streaming steps with provenance.
 - `GET /api/patients/{id}/profile` → fetches the most recent structured view (doctors’ dashboard).
 
 Additional endpoints to add next:
@@ -63,7 +65,7 @@ The current orchestrator (`PatientProfilePipeline`) can run inline for demo purp
 - Patient upload screen polls `/documents/upload` status and renders preview cards (demographics, meds, labs). Users can edit inline and submit.
 - Doctor dashboard surfaces the AI-generated timeline, summary, vitals, and outstanding verification requests (confidence < 0.8).
 - Each field references `source_document_id` + `highlight_region`, enabling “View source” overlays.
-- Next.js demo UI sits in `frontend/` showing drag/drop, live agent feed, and verification cards that highlight low-confidence fields in orange with provenance badges.
+- Next.js demo UI sits in `frontend/` showing drag/drop, live agent feed, verification cards, and a mobile-first microphone widget.
 
 ## 7. Hallucination Evaluation Harness
 
@@ -78,3 +80,4 @@ The current orchestrator (`PatientProfilePipeline`) can run inline for demo purp
 3. Implement diff-based re-extraction (version control) when patients upload new docs.
 4. Add RBAC + audit trail for doctor edits and approvals.
 5. Expand the React/Next.js UI into the full patient + doctor workflow with sockets for approvals.
+6. Replace placeholder ASR/transcription service with HIPAA-compliant Whisper/Vertex AI deployment and add multilingual support.

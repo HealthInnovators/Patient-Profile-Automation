@@ -41,7 +41,7 @@ export function StatusFeed({ documentId, statusPath }: Props) {
   }
 
   return (
-    <section>
+    <section className="status-feed">
       <h2>Agent Status</h2>
       {events.length === 0 && <p>Waiting for the pipeline to pick up this document…</p>}
       <ul>

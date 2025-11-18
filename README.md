@@ -13,6 +13,7 @@ Patients upload historical records one time and the platform auto-populates demo
 - **Confidence + Provenance Agent** – stamps each field with a score, originating doc ID, and highlight coordinates so doctors can click “show source”.
 - **Profile Builder Agent** – persists structured data, creates doctor-facing summaries, risk scores, and pending verification lists.
 - **Doctor + Patient UI hooks** – FastAPI endpoints for uploading files, viewing extracted previews, and fetching the auto-populated profile.
+- **Voice capture** – patients can dictate their current complaint through the mic; transcripts route through the same MedGemma + validation steps with provenance.
 
 ## Repository Layout
 
@@ -53,9 +54,10 @@ Patients upload historical records one time and the platform auto-populates demo
    python -m patient_profile.queue.worker
    ```
 6. **Upload document** via `POST /api/documents/upload?patient_id=123` with multipart form data.
-7. **Stream agent statuses** over SSE: `GET /api/documents/{doc_id}/stream`.
-8. **Fetch structured profile** via `GET /api/patients/{patient_id}/profile` after processing completes.
-9. (Optional) **Launch the Next.js UI**:
+7. **Speak current symptoms** via `POST /api/documents/voice-note` (FormData: `patient_id`, optional `transcript`, optional `audio`).
+8. **Stream agent statuses** over SSE: `GET /api/documents/{doc_id}/stream`.
+9. **Fetch structured profile** via `GET /api/patients/{patient_id}/profile` after processing completes.
+10. (Optional) **Launch the Next.js UI**:
    ```bash
    cd frontend
    npm install
@@ -68,6 +70,7 @@ Patients upload historical records one time and the platform auto-populates demo
 - Plug LayoutLMv3 checkpoints (HuggingFace) into the OCR agent for improved layout understanding.
 - Wire the `CrossValidationAgent` to SNOMED CT / ICD-10 terminology services for stricter ontology enforcement.
 - RabbitMQ-backed workers are included; switch to `PPA_QUEUE_BACKEND=rabbitmq` to offload uploads to distributed consumers.
+- Voice notes share the same queue + SSE infrastructure, with a dedicated `/api/documents/voice-note` entry point and microphone-enabled React widget tailored for phones.
 
 ## Evaluation Harness for Hallucination Tracking
 
@@ -94,5 +97,6 @@ The API responds with agent statuses, structured data, and provenance metadata t
 
 - **Patient upload screen** with drag/drop, progress, auto-populated preview cards, and “Verify & Submit”.
 - **Doctor dashboard** showing the AI-generated summary, timeline, confidence chips, and outstanding verification tasks.
+- **Mobile-first mic capture** with tap-to-record controls, live timers, editable transcripts, and responsive cards that fit on small screens.
 
-See `docs/ARCHITECTURE.md` for detailed flows, sequence diagrams, database schema, and backlog items for production hardening—including the queue topology, SSE channels, and evaluation harness ideas.
+See `docs/ARCHITECTURE.md` for detailed flows, sequence diagrams, database schema, and backlog items for production hardening—including the queue topology, SSE/voice flows, and evaluation harness ideas.

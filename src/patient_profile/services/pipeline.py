@@ -84,7 +84,9 @@ class PatientProfilePipeline:
         validated = track("cross_validation", lambda: self.validation_agent.run(fields))
         confidence = track(
             "confidence_scoring",
-            lambda: self.confidence_agent.run(validated.fields, document_id=0),
+            lambda: self.confidence_agent.run(
+                validated.fields, document_id=document_id or self.document_id or 0
+            ),
         )
 
         profile = self._build_profile(
