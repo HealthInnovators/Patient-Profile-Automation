@@ -1,0 +1,22 @@
+[
+  {
+    "sample_id": "rx-001",
+    "patient_id": 101,
+    "raw_text": "Patient: Jane Doe. Diagnoses: Hypertension and Type 2 Diabetes. Medication list: Metformin 500mg BID, Lisinopril 10mg daily. Labs: HbA1c 7.2%.",
+    "ground_truth": {
+      "medical_history": ["Hypertension", "Type 2 Diabetes"],
+      "medications": ["Metformin", "Lisinopril"],
+      "lab_results": ["HbA1c"]
+    }
+  },
+  {
+    "sample_id": "rx-002",
+    "patient_id": 102,
+    "raw_text": "Patient: John Smith. Past history includes Asthma. Current medications: Albuterol inhaler PRN.",
+    "ground_truth": {
+      "medical_history": ["Asthma"],
+      "medications": ["Albuterol"],
+      "lab_results": []
+    }
+  }
+]
